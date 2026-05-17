@@ -1,6 +1,12 @@
 # Data
 /data/
 
+# Sigularity images
+/sifs/
+
+# easydock
+easydock/
+
 # Mac OS-specific storage files
 .DS_Store
 
