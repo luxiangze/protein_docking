@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Wrapper: forward `gnina ...` to the gnina Apptainer image.
+# Bind-mounts common data paths so ligand/receptor files outside $HOME are reachable.
+set -euo pipefail
+
+PROJ_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SIF="${PROJ_ROOT}/sifs/gnina.sif"
+
+if [[ ! -f "$SIF" ]]; then
+    echo "gnina.sif not found at $SIF" >&2
+    exit 1
+fi
+
+# Bind /tmp (easydock writes temp ligand pdbqt there) and the project root.
+exec apptainer run --nv \
+    --bind /tmp:/tmp \
+    --bind "${PROJ_ROOT}:${PROJ_ROOT}" \
+    "$SIF" gnina "$@"
