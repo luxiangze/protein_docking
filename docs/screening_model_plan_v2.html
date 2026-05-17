@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>中华按蚊活性化合物筛选模型方案 v2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root {
+    --bg: #fafbfc;
+    --fg: #1f2328;
+    --muted: #57606a;
+    --accent: #0969da;
+    --accent-soft: #ddf4ff;
+    --border: #d0d7de;
+    --code-bg: #f6f8fa;
+    --table-stripe: #f6f8fa;
+    --callout-bg: #fff8c5;
+    --callout-border: #d4a72c;
+    --note-bg: #ddf4ff;
+    --note-border: #0969da;
+    --warn-bg: #ffebe9;
+    --warn-border: #cf222e;
+    --good-bg: #dafbe1;
+    --good-border: #1a7f37;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.7;
+    margin: 0;
+    font-size: 15px;
+  }
+  .container {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  /* Sidebar */
+  aside {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    border-right: 1px solid var(--border);
+    background: #fff;
+    padding: 24px 18px;
+    font-size: 13.5px;
+  }
+  aside h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 0 0 12px 0;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  aside ol {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+    counter-reset: toc;
+  }
+  aside ol li {
+    counter-increment: toc;
+    margin: 4px 0;
+  }
+  aside ol li a {
+    display: block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    color: var(--fg);
+    text-decoration: none;
+    transition: background 0.15s ease;
+  }
+  aside ol li a::before {
+    content: counter(toc) ". ";
+    color: var(--muted);
+    margin-right: 4px;
+  }
+  aside ol li a:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  /* Main */
+  main {
+    padding: 40px 56px 80px;
+    max-width: 980px;
+  }
+  header.doc-header {
+    border-bottom: 2px solid var(--fg);
+    padding-bottom: 18px;
+    margin-bottom: 28px;
+  }
+  header.doc-header h1 {
+    font-size: 28px;
+    margin: 0 0 10px 0;
+  }
+  header.doc-header .meta {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+  }
+  header.doc-header .meta strong { color: var(--fg); }
+
+  h2 {
+    font-size: 22px;
+    margin-top: 44px;
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 16px;
+  }
+  h3 {
+    font-size: 17px;
+    margin-top: 28px;
+    margin-bottom: 10px;
+  }
+  h4 {
+    font-size: 15px;
+    margin-top: 22px;
+    margin-bottom: 8px;
+    color: var(--accent);
+  }
+  p { margin: 10px 0; }
+  ul, ol { padding-left: 26px; }
+  ul li, ol li { margin: 4px 0; }
+
+  /* Callouts */
+  .callout {
+    border-left: 4px solid var(--callout-border);
+    background: var(--callout-bg);
+    padding: 14px 18px;
+    margin: 18px 0;
+    border-radius: 4px;
+  }
+  .callout.note { border-color: var(--note-border); background: var(--note-bg); }
+  .callout.warn { border-color: var(--warn-border); background: var(--warn-bg); }
+  .callout.good { border-color: var(--good-border); background: var(--good-bg); }
+  .callout .label {
+    display: inline-block;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    color: var(--muted);
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  thead th {
+    background: #f6f8fa;
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 2px solid var(--border);
+    font-weight: 600;
+  }
+  tbody td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: var(--table-stripe); }
+  tbody tr:hover { background: var(--accent-soft); }
+
+  /* Code */
+  code {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13px;
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    line-height: 1.55;
+  }
+  pre code {
+    background: transparent;
+    padding: 0;
+    font-size: 13px;
+  }
+
+  /* Pipeline diagram */
+  .pipeline {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    margin: 18px 0;
+    overflow-x: auto;
+  }
+  .pipeline pre {
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-size: 12.5px;
+    color: #24292f;
+    margin: 0;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .badge.high { background: #ffebe9; color: #82071e; }
+  .badge.mid  { background: #fff8c5; color: #7c4700; }
+  .badge.low  { background: #ddf4ff; color: #0550ae; }
+  .badge.new  { background: #dafbe1; color: #116329; }
+
+  /* Footer */
+  footer {
+    margin-top: 64px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  /* Print */
+  @media print {
+    aside { display: none; }
+    .container { grid-template-columns: 1fr; }
+    main { padding: 0; }
+  }
+
+  @media (max-width: 900px) {
+    .container { grid-template-columns: 1fr; }
+    aside { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+    main { padding: 24px; }
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  em.species { font-style: italic; color: #24292f; }
+  .small-note { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="container">
+
+<aside>
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#sec-1">总体思路与平台架构</a></li>
+    <li><a href="#sec-2">数据层：文献与数据库抽取</a></li>
+    <li><a href="#sec-3">靶标层 + 化合物来源策略</a></li>
+    <li><a href="#sec-4">模型层：多模型集成</a></li>
+    <li><a href="#sec-5">实验闭环与 active learning</a></li>
+    <li><a href="#sec-6">多任务输出与决策矩阵</a></li>
+    <li><a href="#sec-7">落地路线与里程碑</a></li>
+    <li><a href="#sec-8">KPI 与数据质量门控</a></li>
+    <li><a href="#sec-9">风险与回退方案</a></li>
+    <li><a href="#sec-10">立即可执行的下一步</a></li>
+    <li><a href="#appendix">附录：常用工具速查</a></li>
+  </ol>
+</aside>
+
+<main>
+
+<header class="doc-header">
+  <h1>中华按蚊活性化合物筛选模型方案 <span style="color:var(--muted);font-weight:400;">v2.1</span></h1>
+  <div class="meta">
+    <div><strong>版本</strong>：v2.1 · 2026-05（新增 SAP1 / SAP2 靶标）</div>
+    <div><strong>目标</strong>：面向中华按蚊（<em class="species">Anopheles sinensis</em>）建立"数据—靶标—模型—实验"闭环筛选平台，把 10⁴–10⁶ 化合物库压缩到 50–100 个最值得湿实验验证的候选。</div>
+    <div><strong>定位</strong>：模型不替代实验，而是降低试错成本，并通过 active learning 把湿实验数据回填模型、持续迭代。</div>
+  </div>
+</header>
+
+<div class="callout">
+  <div class="label">摘要（TL;DR）</div>
+  <ul style="margin:6px 0;">
+    <li><strong>第一阶段</strong>聚焦驱避剂 MVP：以中华按蚊 <strong>OBP1 + SAP1 + SAP2</strong> 为联合靶标，跨蚊种迁移学习作为冷启动，输出 50–100 个候选做 Y-tube + arm-in-cage 验证。</li>
+    <li><strong>第二阶段</strong>扩展到 OBP4、ORco、关键 OR；同步建立杀虫靶标层（AChE、VGSC、GABA、nAChR）。</li>
+    <li><strong>核心原则</strong>：不同终点（ED50 / MED / LC50 / repellency%）必须分开建模；docking score 不能直接当活性；多任务输出 + 不确定性 + active learning。</li>
+    <li><strong>现成资源</strong>：<code>Asi_obp1_qmean_in_B-factor.pdb</code>、<code>obp1_pocket2.sdf</code>、references 中冈比亚按蚊 / 伊蚊系列数据。</li>
+  </ul>
+</div>
+
+<!-- =================== 1 =================== -->
+<h2 id="sec-1">1. 总体思路与平台架构</h2>
+
+<p>平台沿"<strong>数据抽取 → 结构筛选 → 多模型打分 → 候选选择 → 实验回填</strong>"路径推进。</p>
+
+<div class="pipeline">
+<pre>
+┌──────────────┐   ┌──────────────┐   ┌──────────────────┐   ┌────────────────┐
+│ 文献 &amp; 数据库 │ → │ 化合物/活性  │ → │ 靶标层 docking + │ → │ 多模型 ensemble │
+│ ChEMBL/PubChem│   │  标准化       │   │ MD/MMGBSA         │   │ QSAR+GNN+药效团 │
+└──────────────┘   └──────────────┘   └──────────────────┘   └────────┬───────┘
+                                                                      │
+       ┌────────────── active learning ◄─────────────────────────────┘
+       ▼
+┌──────────────┐   ┌────────────────────┐
+│ 50–100 候选  │ → │ 中华按蚊湿实验      │
+│ 多样性+高分  │   │ Y-tube / AIC / LC50│
+└──────────────┘   └────────┬───────────┘
+                            │
+                            └──► 数据回填 + 模型校准 → 下一轮
+</pre>
+</div>
+
+<div class="callout note">
+  <div class="label">为什么跨蚊种冷启动</div>
+  references 中直接针对中华按蚊的高质量活性数据 &lt; 100 条，但冈比亚按蚊（<em class="species">An. gambiae</em>）、埃及伊蚊（<em class="species">Ae. aegypti</em>）、白纹伊蚊（<em class="species">Ae. albopictus</em>）合计达 10³–10⁴ 条。第一阶段把它们作为迁移学习的源域，中华按蚊作为目标域。
+</div>
+
+<!-- =================== 2 =================== -->
+<h2 id="sec-2">2. 数据层：文献与数据库抽取</h2>
+
+<h3>2.1 化合物表 <code>compounds.csv</code></h3>
+<table>
+  <thead><tr><th>字段</th><th>说明</th><th>示例</th></tr></thead>
+  <tbody>
+    <tr><td>compound_id</td><td>内部唯一编号</td><td>CMP000001</td></tr>
+    <tr><td>name</td><td>化合物名称</td><td>DEET / citronellal / carvacrol</td></tr>
+    <tr><td>smiles</td><td>RDKit canonical SMILES</td><td><code>CCN(CC)C(=O)c1cccc(C)c1</code></td></tr>
+    <tr><td>inchikey</td><td>去重标识，2D 层取前 14 字符</td><td>MMOXZBCLCQITDF-UHFFFAOYSA-N</td></tr>
+    <tr><td>source</td><td>来源</td><td>literature / ZINC / PubChem / essential_oil</td></tr>
+    <tr><td>purchasable</td><td>是否可购买</td><td>yes / no</td></tr>
+    <tr><td>cas</td><td>CAS 号</td><td>134-62-3</td></tr>
+    <tr><td>notes</td><td>异构体 / 盐型 / 混合物等</td><td>—</td></tr>
+  </tbody>
+</table>
+
+<p><strong>标准化规则</strong>：SMILES 先用 RDKit <code>MolStandardize</code> 去盐、中性化、tautomer 标准化，再生成 InChIKey；同义名归一化到首选名。</p>
+
+<h3>2.2 生物活性表 <code>bioassays.csv</code></h3>
+<table>
+  <thead><tr><th>字段</th><th>说明</th><th>示例</th></tr></thead>
+  <tbody>
+    <tr><td>compound_id</td><td>关联化合物表</td><td>CMP000001</td></tr>
+    <tr><td>species</td><td>蚊种</td><td><em class="species">An. sinensis / An. gambiae / Ae. aegypti</em></td></tr>
+    <tr><td>strain</td><td>品系 / 抗性背景</td><td>susceptible / field</td></tr>
+    <tr><td>stage</td><td>发育阶段</td><td>larva / adult</td></tr>
+    <tr><td>sex</td><td>性别</td><td>female / male / mixed</td></tr>
+    <tr><td>assay_type</td><td>实验方法</td><td>Y-tube / arm-in-cage / warm-body / larval LC50</td></tr>
+    <tr><td>endpoint</td><td>活性终点</td><td>ED50 / ED95 / MED / LC50 / repellency%</td></tr>
+    <tr><td>value / unit</td><td>数值与单位</td><td>4.02 / nmol·cm⁻²</td></tr>
+    <tr><td>exposure_time / dose / solvent</td><td>实验条件</td><td>15 min / 20 nmol·cm⁻² / ethanol</td></tr>
+    <tr><td>positive_control / target</td><td>对照与靶标</td><td>DEET / OBP1 / SAP2 / AChE</td></tr>
+    <tr><td>reference / confidence</td><td>文献来源与可信度</td><td>DOI / high·medium·low</td></tr>
+  </tbody>
+</table>
+
+<div class="callout warn">
+  <div class="label">关键原则</div>
+  不同终点不能合并为同一标签。<strong>ED50/ED95</strong>（达到 50/95% 驱避剂量）、<strong>MED</strong>（最小有效剂量）、<strong>LC50/LC90</strong>（致死浓度）、<strong>repellency%</strong>（特定条件驱避百分比）——口径不同，不可跨条件混合训练。
+</div>
+
+<h3>2.3 数据质量门控</h3>
+<table>
+  <thead><tr><th>门控</th><th>规则</th><th>处理</th></tr></thead>
+  <tbody>
+    <tr><td>结构合法</td><td>RDKit 能解析、原子数 ≤ 100、分子量 50–800</td><td>不通过：reject</td></tr>
+    <tr><td>终点合法</td><td>endpoint 在白名单、unit 归一化</td><td>不通过：<code>confidence=low</code></td></tr>
+    <tr><td>来源可信</td><td>同行评议期刊 / 公开数据库</td><td>二手转述：<code>confidence=medium</code></td></tr>
+  </tbody>
+</table>
+
+<p><strong>起手数据集</strong>：从 references 抽 100–300 条高质量样本（DEET、picaridin、IR3535、citronellal、linalool、geraniol、carvacrol、cumin alcohol、nepetalactone、cinnamate 系列）跑通 pipeline 再扩量。</p>
+
+<!-- =================== 3 =================== -->
+<h2 id="sec-3">3. 靶标层 + 化合物来源策略</h2>
+
+<h3>3.1 第一阶段：中华按蚊驱避剂三联靶标</h3>
+
+<p>结合 references，第一阶段驱避剂筛选建议同时构建三个互补靶标，形成证据三角：</p>
+
+<table>
+  <thead><tr><th>靶标</th><th>定位</th><th>结构来源</th><th>覆盖化合物类</th><th>优先级</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>AsiOBP1</strong></td>
+      <td>体液中气味结合蛋白，经典驱避剂靶标</td>
+      <td>已有同源模型 <code>Asi_obp1_qmean_in_B-factor.pdb</code>（模板 AgamOBP1-Icaridin）</td>
+      <td>DEET、picaridin、IR3535、nepetalactone</td>
+      <td><span class="badge high">高</span></td>
+    </tr>
+    <tr>
+      <td><strong>AsiSAP1</strong> <span class="badge new">NEW</span></td>
+      <td>感觉附肢（触角 / 喙 / 跗节）表达的 SAP 家族成员，参与气味分子在外周的捕获</td>
+      <td>同源建模：AlphaFold2 / ESMFold；模板可用 AgamSAP1 或 AaegOBP22 同家族</td>
+      <td>较亲水驱避剂、酰胺类（DEET 类）</td>
+      <td><span class="badge high">高</span></td>
+    </tr>
+    <tr>
+      <td><strong>AsiSAP2</strong> <span class="badge new">NEW</span></td>
+      <td>SAP 家族另一关键成员，文献中 AgamSAP2 已被多次报道结合 DEET、IR3535 与多种萜类</td>
+      <td>同源建模：以 AgamSAP2 或 CquiOBP1 为模板</td>
+      <td>DEET、IR3535、citronellal、carvacrol、萜类</td>
+      <td><span class="badge high">高</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout note">
+  <div class="label">为什么把 SAP1 / SAP2 与 OBP1 并列</div>
+  <ul style="margin:4px 0;">
+    <li><strong>表达位置互补</strong>：OBP1 主要在触角淋巴液；SAP1 / SAP2 富集在感觉附肢，直接面对外界化学信号。驱避剂在被嗅觉受体感知前必先穿过这一层。</li>
+    <li><strong>结合谱互补</strong>：AgamSAP2 文献已显示对 DEET、IR3535 等合成驱避剂有 μM 级亲和；OBP1 对 picaridin / icaridin 一类亲和强。两者合用能减少 OBP1 单靶标的偏差。</li>
+    <li><strong>跨蚊种保守性</strong>：SAP1 / SAP2 在按蚊属内序列保守度较高，AgamSAP2 → AsiSAP2 同源建模可信度通常高于 OR 类。</li>
+    <li><strong>降低 docking 假阳性</strong>：三靶标共识打分（consensus score）可显著提升候选可靠性。</li>
+  </ul>
+</div>
+
+<h4>AsiSAP1 / AsiSAP2 结构准备清单</h4>
+<table>
+  <thead><tr><th>步骤</th><th>工具</th><th>输出 / 质控指标</th></tr></thead>
+  <tbody>
+    <tr><td>序列获取</td><td>NCBI / VectorBase（<em class="species">An. sinensis</em> SAP1/SAP2 ortholog）</td><td>FASTA + 跨物种比对</td></tr>
+    <tr><td>同源建模</td><td>AlphaFold2 / ColabFold / ESMFold；或 MODELLER + AgamSAP2 模板</td><td>pLDDT &gt; 70 的核心域</td></tr>
+    <tr><td>结构质控</td><td>QMEAN / MolProbity / PROCHECK</td><td>Ramachandran 合格区 &gt; 90%</td></tr>
+    <tr><td>口袋识别</td><td>fpocket / SiteMap / P2Rank</td><td>口袋编号、体积、可药性评分</td></tr>
+    <tr><td>受体准备</td><td>PDBFixer + AutoDock Tools / Meeko</td><td><code>AsiSAP1.pdbqt</code> / <code>AsiSAP2.pdbqt</code></td></tr>
+    <tr><td>探针 docking 验证</td><td>Vina：DEET / picaridin / IR3535 / citronellal 4 个探针</td><td>合理 pose + key residue 接触</td></tr>
+  </tbody>
+</table>
+
+<h3>3.2 化合物来源策略：两层 + 分阶段</h3>
+
+<p>三靶标 docking 的输入化合物 <strong>不是二选一</strong>，而是分两层、按阶段推进。文件夹内现有的 <code>obp1_pocket2.sdf</code> 与 references 抽取的化合物属于第一层；ZINC / PubChem 等外部库属于第二层，在第一层 pipeline 跑通之后再放大。</p>
+
+<table>
+  <thead><tr><th>层级</th><th>来源</th><th>规模</th><th>用途</th><th>阶段</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>第一层<br>核心 benchmark 库</strong></td>
+      <td>references 文献抽取 + 项目内 <code>obp1_pocket2.sdf</code> + 已知驱避剂模板</td>
+      <td>100–300</td>
+      <td>验证 pipeline、校准 docking 参数、提供阳性 / 阴性对照、训练冷启动模型</td>
+      <td>阶段 1（W4–W8）</td>
+    </tr>
+    <tr>
+      <td><strong>第二层<br>扩展虚筛库</strong></td>
+      <td>COCONUT / SuperNatural / ZINC22 in-stock / PubChem BioAssay / ChEMBL</td>
+      <td>10⁴–10⁶</td>
+      <td>大规模发现新候选骨架</td>
+      <td>阶段 1 末 → 阶段 2</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout note">
+  <div class="label">为什么不能跳过第一层直接上 ZINC / PubChem</div>
+  <ol style="margin:4px 0;">
+    <li><strong>没有 ground truth 就无法验证 pipeline</strong>：DEET、picaridin、IR3535、citronellal、carvacrol 这些已知靶标命中 + 有湿实验数据的化合物，必须先在三靶标 docking 中"打中"——pose 合理、关键残基接触正确、打分排序与文献活性相关——才证明流程没问题。</li>
+    <li><strong>冷启动训练数据不足</strong>：直接虚筛 10⁶ 数据库，没有标签去训练判别力，结果不可解释。</li>
+    <li><strong>算力浪费</strong>：先用 100–300 化合物调好参数（盒大小、exhaustiveness、口袋选择、三靶标共识权重），再放大到百万级，能省 10×–100× 算力。</li>
+  </ol>
+</div>
+
+<h4>第二层扩展虚筛库（按驱避剂适配度排序）</h4>
+<table>
+  <thead><tr><th>库</th><th>规模</th><th>特点</th><th>适用度</th></tr></thead>
+  <tbody>
+    <tr><td>COCONUT</td><td>~70 万</td><td>天然产物（精油、萜类、生物碱），与驱避剂候选最贴近</td><td><span class="badge high">高</span></td></tr>
+    <tr><td>SuperNatural 3</td><td>~50 万</td><td>天然产物 + 商业可获取</td><td><span class="badge high">高</span></td></tr>
+    <tr><td>ZINC22 / ZINC15 in-stock</td><td>~10⁷ 可购买子集</td><td>可立刻买到，便于后续湿实验</td><td><span class="badge high">高</span></td></tr>
+    <tr><td>ZINC fragments</td><td>~10⁵</td><td>MW 100–250，挥发性范围契合驱避剂</td><td><span class="badge mid">中高</span></td></tr>
+    <tr><td>PubChem BioAssay 子集</td><td>视过滤而定</td><td>已有部分活性标签，可做半监督</td><td><span class="badge mid">中</span></td></tr>
+    <tr><td>DrugBank / ChEMBL</td><td>~10⁴</td><td>药物分子，多数 MW/logP 不符驱避剂；但可服务于杀虫靶标</td><td><span class="badge low">低（驱避）/ 中（杀虫）</span></td></tr>
+  </tbody>
+</table>
+
+<h4>第二层 docking 前的瘦身过滤（先过筛再 docking）</h4>
+<p>直接对百万级库 docking 不现实，建议先做轻量级过滤，把规模压到 10⁴–10⁵ 量级再进 docking：</p>
+
+<div class="pipeline">
+<pre>
+原始库 (10⁶)
+  │
+  ├─ 物化过滤    MW 100–350 · logP 1.5–5 · TPSA 10–80         → ~30%
+  ├─ 挥发性过滤  vapor pressure 10⁻⁵–10⁻¹ mmHg · bp 150–280 ℃ → ~10–20%
+  ├─ 结构清洗    去 PAINS · 去 reactive groups · 去重复          → ~95%
+  ├─ 相似性粗筛  Tanimoto &gt; 0.3 vs 驱避剂模板（Morgan FP）       → ~5–15%
+  │
+  └─► ~5×10⁴ 化合物 → 进入 OBP1 / SAP1 / SAP2 三靶标 docking
+</pre>
+</div>
+
+<div class="callout good">
+  <div class="label">阶段化推进顺序</div>
+  <ol style="margin:4px 0;">
+    <li><strong>W4–W5（第一层）</strong>：100–300 已知化合物 × 三靶标 docking → 验证 pose、关键残基、共识打分 → 与文献活性相关性检查（Spearman ρ）。</li>
+    <li><strong>W5–W6（参数固化）</strong>：基于第一层结果固定 Vina 盒大小、exhaustiveness、共识权重、相似性阈值。</li>
+    <li><strong>W6–W7（第二层瘦身）</strong>：拉取 COCONUT + ZINC in-stock + SuperNatural → 物化 / 挥发性 / PAINS / Tanimoto 过滤 → ~5×10⁴ 子集。</li>
+    <li><strong>W7–W8（第二层 docking）</strong>：子集 × 三靶标批量 docking → consensus score 排序 → 进入 Ensemble 模型层。</li>
+  </ol>
+</div>
+
+<h3>3.3 OBP1 / SAP 三靶标 docking 流水线</h3>
+<table>
+  <thead><tr><th>步骤</th><th>工具</th><th>输出</th></tr></thead>
+  <tbody>
+    <tr><td>同源建模 / 结构修补</td><td>AlphaFold2 / PDBFixer / Schrödinger Prep</td><td>加氢、补 loop、去水</td></tr>
+    <tr><td>口袋识别</td><td>fpocket / SiteMap / P2Rank</td><td>口袋质心 + 体积 + 可药性</td></tr>
+    <tr><td>受体准备</td><td>AutoDock Tools / Meeko</td><td><code>.pdbqt</code> / <code>.maegz</code></td></tr>
+    <tr><td>Docking</td><td>AutoDock Vina / Smina / Glide SP/XP / GNINA</td><td>docking score + pose</td></tr>
+    <tr><td>后处理</td><td>PLIP / ProLIF</td><td>关键残基接触、氢键、π-stacking</td></tr>
+    <tr><td>MD 复检</td><td>GROMACS / OpenMM / AMBER</td><td>100–500 ns RMSD/RMSF、MM/GBSA</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Vina 起手参数（参考）</strong>：<code>exhaustiveness=16</code>、<code>num_modes=20</code>、<code>energy_range=4</code>，盒中心覆盖口袋质心 ±12 Å。</p>
+
+<h3>3.4 第二阶段：OBP4、ORco、关键 OR</h3>
+<table>
+  <thead><tr><th>靶标</th><th>作用</th><th>优先级</th><th>备注</th></tr></thead>
+  <tbody>
+    <tr><td>OBP4</td><td>香茅醛、部分挥发物感知 / 转运</td><td><span class="badge high">高</span></td><td>AgamOBP4 X-ray 可作模板</td></tr>
+    <tr><td>ORco</td><td>广谱嗅觉共受体，拮抗剂跨蚊种</td><td><span class="badge high">高</span></td><td>cryo-EM 结构已发表</td></tr>
+    <tr><td>关键 OR</td><td>宿主气味识别（indole、1-octen-3-ol、2-methylphenol）</td><td><span class="badge mid">中高</span></td><td>需异源表达验证</td></tr>
+    <tr><td>OBP7 等</td><td>精油成分、空间驱避</td><td><span class="badge mid">中</span></td><td>数据较少</td></tr>
+  </tbody>
+</table>
+
+<h3>3.5 杀虫靶标扩展</h3>
+<table>
+  <thead><tr><th>靶标 / 机制</th><th>关联活性</th><th>推荐结构来源</th></tr></thead>
+  <tbody>
+    <tr><td>acetylcholinesterase (AChE)</td><td>有机磷 / 氨基甲酸酯</td><td>AlphaFold / PDB 同源</td></tr>
+    <tr><td>voltage-gated sodium channel (VGSC)</td><td>拟除虫菊酯击倒</td><td>cryo-EM（昆虫直系同源）</td></tr>
+    <tr><td>GABA receptor / Rdl</td><td>神经毒性杀虫</td><td>PDB / 同源建模</td></tr>
+    <tr><td>nicotinic AChR (nAChR)</td><td>新烟碱类</td><td>cryo-EM</td></tr>
+    <tr><td>mitochondrial complex I/III</td><td>呼吸链抑制</td><td>同源建模</td></tr>
+    <tr><td>GST / P450 / esterase</td><td>解毒代谢 / 抗性</td><td>数据库 + 同源</td></tr>
+  </tbody>
+</table>
+
+<div class="callout good">
+  <div class="label">结论</div>
+  驱避剂筛选：<strong>OBP1 + SAP1 + SAP2 三靶标共识打分</strong>起步；杀虫筛选独立建靶标层。
+</div>
+
+<!-- =================== 4 =================== -->
+<h2 id="sec-4">4. 模型层：多模型集成</h2>
+
+<p><strong>核心理念</strong>：不追求单一"大一统分数"，而是多模型出多维证据，再用规则或学习的元模型合成排序。</p>
+
+<h3>4.1 分子结构模型</h3>
+<table>
+  <thead><tr><th>类型</th><th>代表方法</th><th>推荐场景</th><th>工具</th></tr></thead>
+  <tbody>
+    <tr><td>预训练 Transformer</td><td>ChemBERTa / MolFormer / Uni-Mol</td><td>冷启动 embedding</td><td>HuggingFace / Uni-Mol</td></tr>
+    <tr><td>GNN</td><td>MPNN / D-MPNN / AttentiveFP</td><td>中小规模监督任务</td><td>Chemprop / DGL-LifeSci</td></tr>
+    <tr><td>传统 QSAR</td><td>RDKit descriptors + Morgan/MACCS + XGBoost/RF</td><td>数据 &lt; 1k 的稳健基线</td><td>scikit-learn / XGBoost</td></tr>
+    <tr><td>多任务 / 迁移</td><td>DeepPurpose / Chemprop multi-task</td><td>跨蚊种、跨终点共享表征</td><td>Chemprop</td></tr>
+  </tbody>
+</table>
+
+<p><strong>冷启动建议</strong>：先用 Chemprop D-MPNN 在 ChEMBL + 跨蚊种数据多任务预训练；再用中华按蚊小样本做 fine-tune 或线性 probe；scaffold split 5-fold CV，禁止 random split。</p>
+
+<h4>Chemprop 超参起手</h4>
+<pre><code>chemprop:
+  hidden_size: 300
+  depth: 3
+  dropout: 0.1
+  ffn_num_layers: 2
+  batch_size: 50
+  init_lr: 1e-4
+  max_lr: 1e-3
+  final_lr: 1e-4
+  epochs: 50
+  ensemble_size: 5
+  features_generator: [rdkit_2d_normalized]
+  split_type: scaffold_balanced</code></pre>
+
+<h3>4.2 Docking 与结构特征</h3>
+<p>每个候选 × 每个靶标（OBP1 / SAP1 / SAP2 / OBP4 / ORco …）× 多 pose，建议输出：</p>
+<table>
+  <thead><tr><th>特征</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>docking_score</td><td>Vina / Glide / GNINA 打分</td></tr>
+    <tr><td>pose_cluster</td><td>RMSD 1.5 Å 聚类后的代表 pose</td></tr>
+    <tr><td>key_residue_contacts</td><td>OBP1（Trp114 / Phe123 / Leu76）、SAP2（疏水核心残基）等</td></tr>
+    <tr><td>hbond_count / hydrophobic / π-stacking</td><td>PLIP 输出</td></tr>
+    <tr><td>ligand_efficiency</td><td>-ΔG / heavy_atom_count</td></tr>
+    <tr><td>MD_rmsd_mean</td><td>100 ns MD 配体 RMSD 均值</td></tr>
+    <tr><td>MM_GBSA_dG</td><td>结合自由能（可选）</td></tr>
+    <tr><td><strong>consensus_score</strong></td><td>OBP1+SAP1+SAP2 共识打分（rank-aggregation 或 Borda count）</td></tr>
+  </tbody>
+</table>
+
+<div class="callout warn">
+  <div class="label">重要提醒</div>
+  Docking score 与行为活性不是线性关系。references 中多次出现"结合强但 Y-tube 无响应"。务必把 docking、关键残基、姿态稳定性、挥发性、实验条件 <strong>作为联合特征</strong> 喂入下游 ML，而非单独排序。三靶标共识打分能显著降低单靶标假阳性。
+</div>
+
+<h3>4.3 药效团与指纹相似性</h3>
+<p>驱避剂模板库：DEET、picaridin、IR3535、EBAAP；citronellal、linalool、geraniol、α-pinene、limonene；carvacrol、thymol、eugenol；nepetalactone、cumin alcohol、methyl jasmonate；ethyl / butyl cinnamate、thymyl isovalerate。</p>
+
+<table>
+  <thead><tr><th>度量</th><th>工具</th><th>用途</th></tr></thead>
+  <tbody>
+    <tr><td>Morgan FP Tanimoto</td><td>RDKit</td><td>2D 结构相似</td></tr>
+    <tr><td>MACCS keys</td><td>RDKit</td><td>子结构覆盖</td></tr>
+    <tr><td>Murcko scaffold</td><td>RDKit</td><td>骨架级相似</td></tr>
+    <tr><td>ROCS 3D shape</td><td>OpenEye / obshape</td><td>形状匹配</td></tr>
+    <tr><td>药效团 fit</td><td>Pharmer / RDKit Pharm2D</td><td>关键官能团排列</td></tr>
+    <tr><td>ESP electrostatic</td><td>OpenEye EON / Psi4</td><td>静电相似</td></tr>
+  </tbody>
+</table>
+
+<h3>4.4 ADMET 与挥发性过滤</h3>
+<table>
+  <thead><tr><th>特征</th><th>工具</th><th>驱避（参考）</th><th>杀虫（参考）</th></tr></thead>
+  <tbody>
+    <tr><td>MW</td><td>RDKit</td><td>100–350</td><td>150–500</td></tr>
+    <tr><td>logP</td><td>RDKit / XLOGP3</td><td>1.5–5</td><td>2–6</td></tr>
+    <tr><td>TPSA</td><td>RDKit</td><td>10–80</td><td>&lt; 140</td></tr>
+    <tr><td>vapor pressure (25 °C)</td><td>EPI Suite / OPERA</td><td>10⁻⁵–10⁻¹ mmHg</td><td>不强制</td></tr>
+    <tr><td>boiling point</td><td>EPI Suite</td><td>150–280 °C</td><td>不强制</td></tr>
+    <tr><td>logS</td><td>ESOL / OPERA</td><td>&gt; -5</td><td>&gt; -6</td></tr>
+    <tr><td>skin sensitization</td><td>ProTox / admetSAR</td><td>低风险</td><td>—</td></tr>
+    <tr><td>急性 LD50</td><td>ProTox / TEST</td><td>哺乳类 &gt; 2000 mg/kg</td><td>哺乳类 &gt; 300 mg/kg</td></tr>
+    <tr><td>鱼 / 蜂毒性</td><td>OPERA / ECOSAR</td><td>LC50 &gt; 1 mg/L</td><td>LC50 &gt; 0.1 mg/L</td></tr>
+    <tr><td>生物降解</td><td>EPI Suite</td><td>readily</td><td>可控</td></tr>
+  </tbody>
+</table>
+
+<h3>4.5 Ensemble 排名</h3>
+<table>
+  <thead><tr><th>输出列</th><th>来源</th><th>范围</th></tr></thead>
+  <tbody>
+    <tr><td>contact_repellent_score</td><td>接触驱避模型集成</td><td>0–1</td></tr>
+    <tr><td>spatial_repellent_score</td><td>空间驱避模型集成</td><td>0–1</td></tr>
+    <tr><td>obp_sap_consensus</td><td>OBP1+SAP1+SAP2 共识打分</td><td>0–1</td></tr>
+    <tr><td>larvicidal_score / adulticidal_score</td><td>杀虫模型集成</td><td>0–1</td></tr>
+    <tr><td>human_safety_score</td><td>ADMET 安全集成</td><td>0–1</td></tr>
+    <tr><td>environmental_risk_score</td><td>生态毒性集成</td><td>0–1（越低越好）</td></tr>
+    <tr><td>uncertainty</td><td>ensemble 方差 / Bayesian</td><td>0–1</td></tr>
+    <tr><td>recommended_assay</td><td>决策表</td><td>枚举</td></tr>
+  </tbody>
+</table>
+
+<h4>决策表（伪代码）</h4>
+<pre><code>def recommend_assay(row):
+    if row.obp_sap_consensus &gt; 0.7 and row.vapor_pressure_ok and row.safety_high:
+        return "Y_tube_then_AIC"
+    if row.contact_repellent_score &gt; 0.7 and row.skin_risk_low:
+        return "arm_in_cage_or_warm_body"
+    if row.larvicidal_score &gt; 0.6 and row.solubility_ok:
+        return "larval_LC50_24_48h"
+    if row.adulticidal_score &gt; 0.6:
+        return "adult_KT50_mortality"
+    if row.activity_high and row.safety_risk_high:
+        return "defer_or_invitro_only"
+    return "hold"</code></pre>
+
+<!-- =================== 5 =================== -->
+<h2 id="sec-5">5. 实验闭环与 active learning</h2>
+
+<h3>5.1 候选选择策略（每轮 50–100）</h3>
+<table>
+  <thead><tr><th>类型</th><th>比例</th><th>目的</th></tr></thead>
+  <tbody>
+    <tr><td>Top-N 高分候选</td><td>25–40</td><td>验证模型推荐能力</td></tr>
+    <tr><td>结构多样候选（MaxMin / Butina）</td><td>15–25</td><td>避免骨架塌缩</td></tr>
+    <tr><td>高不确定性候选</td><td>10–20</td><td>主动学习边界</td></tr>
+    <tr><td>阳性对照</td><td>5–10</td><td>DEET / picaridin / citronellal</td></tr>
+    <tr><td>阴性 / 弱活性对照</td><td>5–10</td><td>校准假阳性</td></tr>
+  </tbody>
+</table>
+
+<h3>5.2 推荐实验矩阵</h3>
+<table>
+  <thead><tr><th>实验</th><th>适用问题</th><th>主要输出</th><th>时长</th></tr></thead>
+  <tbody>
+    <tr><td>Y-tube olfactometer</td><td>空间趋避</td><td>choice index, repellency%</td><td>1–2 d</td></tr>
+    <tr><td>arm-in-cage</td><td>接触驱避 / 防叮咬</td><td>landing/probing rate, ED50/ED95</td><td>半日 / 化合物</td></tr>
+    <tr><td>warm-body assay</td><td>模拟体温 + CO₂</td><td>repellency index</td><td>半日 / 化合物</td></tr>
+    <tr><td>GC-EAG</td><td>触角感知</td><td>EAG response</td><td>1 d / 化合物</td></tr>
+    <tr><td><strong>OBP / SAP fluorescence binding</strong></td><td>体外结合验证（含 SAP1 / SAP2）</td><td>Ki / Kd / IC50</td><td>1 d</td></tr>
+    <tr><td>ORco / OR cell assay</td><td>受体功能</td><td>EC50 / IC50 / inhibition%</td><td>2–3 d</td></tr>
+    <tr><td>larval bioassay</td><td>幼虫毒杀</td><td>LC50 / LC90</td><td>24–48 h</td></tr>
+    <tr><td>adult mortality / knockdown</td><td>成虫杀虫</td><td>KT50, mortality%</td><td>24 h</td></tr>
+  </tbody>
+</table>
+
+<p><strong>第一阶段聚焦</strong>：Y-tube → arm-in-cage → SAP1/SAP2/OBP1 重组蛋白荧光结合（验证靶标命中机制）→ 幼虫 LC50（若同步筛杀虫）。</p>
+
+<h3>5.3 Active learning 循环</h3>
+<div class="pipeline">
+<pre>
+第 0 轮  跨蚊种迁移 + OBP1/SAP1/SAP2 共识 docking   → 推荐 50–100 候选
+第 1 轮  中华按蚊湿实验                              → 回填活性 + 失败样本，校准模型
+第 2 轮  高分 + 高不确定性 + 多样性混合采样           → 再测 50–100
+第 3 轮  形成中华按蚊专属预测模型                     → 进入大规模虚拟筛选
+</pre>
+</div>
+
+<p><strong>回填要点</strong>：阴性结果同样重要；失败样本（结构相似但无活性）是模型最需要学的信号。每轮做一次 SHAP / attention 解释，看模型为什么打错。</p>
+
+<!-- =================== 6 =================== -->
+<h2 id="sec-6">6. 多任务输出与决策矩阵</h2>
+
+<table>
+  <thead><tr><th>任务</th><th>主要机制</th><th>推荐标签</th></tr></thead>
+  <tbody>
+    <tr><td>接触驱避</td><td>减少落蚊 / 叮咬</td><td>MED, ED50, ED95, landing inhibition</td></tr>
+    <tr><td>空间驱避</td><td>远距离气味场干扰</td><td>Y-tube choice, spatial repellency index</td></tr>
+    <tr><td>幼虫毒杀</td><td>幼虫死亡</td><td>LC50, LC90, 24/48 h mortality</td></tr>
+    <tr><td>成虫杀虫</td><td>击倒 / 死亡</td><td>KT50, mortality, knockdown rate</td></tr>
+    <tr><td>人用安全</td><td>皮肤 / 吸入 / 急性</td><td>sensitization, irritation, LD50</td></tr>
+    <tr><td>环境风险</td><td>非靶标 / 持久性</td><td>fish/bee tox, biodegradation</td></tr>
+  </tbody>
+</table>
+
+<h4>多目标优化目标函数</h4>
+<pre><code>priority = w1·repellent/insecticidal_activity
+         + w2·target_evidence (OBP1 + SAP1 + SAP2 + ORco + AChE + VGSC ...)
+         + w3·physchem_fit  (volatility, logP, MW)
+         + w4·human_safety
+         - w5·environmental_risk
+         + w6·availability  (purchasable / synthesizable)
+         - w7·model_uncertainty</code></pre>
+
+<p>权重 <code>w</code> 在第 0 轮先用专家判断，第 1 轮后用实验数据回归校准。</p>
+
+<!-- =================== 7 =================== -->
+<h2 id="sec-7">7. 落地路线与里程碑</h2>
+
+<h3>阶段 1：驱避剂 MVP（M1–M3）</h3>
+<table>
+  <thead><tr><th>周次</th><th>里程碑</th><th>交付物</th></tr></thead>
+  <tbody>
+    <tr><td>W1–W2</td><td>references 数据抽取</td><td><code>compounds.csv</code>（≥ 200）、<code>bioassays.csv</code>（≥ 500）</td></tr>
+    <tr><td>W2–W3</td><td><strong>AsiSAP1 / AsiSAP2 同源建模 + 质控</strong></td><td>两个 .pdb + QMEAN / Ramachandran 报告</td></tr>
+    <tr><td>W3</td><td>OBP1 / SAP1 / SAP2 结构准备</td><td>三个 <code>.pdbqt</code> + 口袋报告</td></tr>
+    <tr><td>W4–W5</td><td>第一层 benchmark（100–300 已知化合物）× 三靶标 docking + 后处理</td><td>docking 总表 + PLIP 接触矩阵 + 与文献活性 Spearman ρ</td></tr>
+    <tr><td>W5–W6</td><td>固化 docking 参数与共识权重；拉取 COCONUT / ZINC in-stock / SuperNatural 并瘦身过滤</td><td>~5×10⁴ 第二层子集 + 过滤报告</td></tr>
+    <tr><td>W6</td><td>QSAR / Chemprop 基线训练</td><td>scaffold-CV 报告 + ensemble 模型</td></tr>
+    <tr><td>W7</td><td>第二层子集 × 三靶标 docking + ADMET / 挥发性筛</td><td>完整特征表 + consensus score 排序</td></tr>
+    <tr><td>W8</td><td>Ensemble 排序 + 候选 50</td><td><code>candidates_round1.csv</code></td></tr>
+    <tr><td>W9–W12</td><td>Y-tube + AIC + SAP1/SAP2/OBP1 荧光结合</td><td>回填活性 + 结合 Ki/Kd</td></tr>
+  </tbody>
+</table>
+
+<p><strong>人力</strong>：计算建模 1 人 · 结构生物学 0.5 人 · 湿实验 1–2 人；3 个月跑完第一轮。</p>
+
+<h3>阶段 2：实验校准（M4–M6）</h3>
+<p>回填实验数据 → 多任务校准 → 加入 OBP4 / ORco → 第二轮 50–100 候选。</p>
+
+<h3>阶段 3：杀虫方向扩展（M6–M9）</h3>
+<p>整理 LC50 / KT50 数据 → 加入 AChE / VGSC / GABA / nAChR → larvicidal & adulticidal score → 环境毒性筛选。</p>
+
+<h3>阶段 4：稳态筛选平台（M9 起）</h3>
+<p>候选库自动导入 → 自动特征 + docking + ADMET + 相似性 → 多任务排名 + 推荐实验 → 实验数据自动回填 → 每轮自动更新模型与策略。</p>
+
+<!-- =================== 8 =================== -->
+<h2 id="sec-8">8. KPI 与数据质量门控</h2>
+<table>
+  <thead><tr><th>维度</th><th>指标</th><th>目标值（参考）</th></tr></thead>
+  <tbody>
+    <tr><td>数据规模</td><td>bioassays 标准化条目</td><td>阶段 1 末 ≥ 1000</td></tr>
+    <tr><td>数据质量</td><td><code>confidence=high</code> 占比</td><td>≥ 60%</td></tr>
+    <tr><td>模型性能</td><td>跨蚊种 scaffold-CV ROC-AUC</td><td>≥ 0.75</td></tr>
+    <tr><td>模型性能</td><td>中华按蚊 fine-tune R²</td><td>≥ 0.5（第 1 轮）</td></tr>
+    <tr><td>结构质控</td><td>SAP1 / SAP2 同源模型 pLDDT</td><td>核心域 &gt; 70</td></tr>
+    <tr><td>候选命中率</td><td>湿实验确认活性 / 推荐总数</td><td>≥ 20%（R1）/ ≥ 35%（R2）</td></tr>
+    <tr><td>三靶标一致性</td><td>OBP1 / SAP1 / SAP2 共识 Top-50 重叠率</td><td>30–60%（过高过低都需排查）</td></tr>
+    <tr><td>结构多样性</td><td>Top-50 候选 Murcko scaffold 数</td><td>≥ 15</td></tr>
+    <tr><td>安全性</td><td>候选 ADMET 红旗比例</td><td>≤ 20%</td></tr>
+  </tbody>
+</table>
+
+<!-- =================== 9 =================== -->
+<h2 id="sec-9">9. 风险与回退方案</h2>
+<table>
+  <thead><tr><th>风险</th><th>触发信号</th><th>回退方案</th></tr></thead>
+  <tbody>
+    <tr><td>中华按蚊数据不足</td><td>R2 命中率 &lt; 15%</td><td>长期保持跨蚊种迁移，把中华按蚊作 fine-tune；扩展冈比亚按蚊湿实验</td></tr>
+    <tr><td>OBP1 单靶标脱节</td><td>docking 高分但 Y-tube 无响应 &gt; 50%</td><td>降低 OBP1 权重，<strong>加重 SAP1 / SAP2 + OBP4 + ORco 证据</strong>；引入 MD + MM/GBSA</td></tr>
+    <tr><td>SAP1 / SAP2 同源模型质量差</td><td>核心域 pLDDT &lt; 60 或关键残基不合理</td><td>用 ColabFold-Multimer 重做；或以 AgamSAP2 X-ray / cryo-EM 为靶标，结合姿态投影回中华按蚊</td></tr>
+    <tr><td>三靶标共识冲突</td><td>OBP1 / SAP1 / SAP2 Top-50 重叠率 &lt; 10%</td><td>检查是否化合物理化空间偏置；引入 rank-aggregation 或加权策略</td></tr>
+    <tr><td>实验吞吐瓶颈</td><td>每轮湿实验 &gt; 3 个月</td><td>Y-tube 高通量筛 → 漏斗式只让前 20 进 AIC；幼虫 LC50 用 96 孔板</td></tr>
+    <tr><td>过拟合到精油 / 萜类</td><td>scaffold-CV 训练高、验证低</td><td>强制 scaffold split；补合成驱避剂训练数据；做 chemotype 平衡采样</td></tr>
+    <tr><td>候选不可获取</td><td>Top-50 可购买 &lt; 30%</td><td><code>purchasable</code> 作为硬约束或正权重；提前对接合成资源</td></tr>
+    <tr><td>ADMET 假阳性</td><td>多模型红旗但文献安全</td><td>集成 + uncertainty，不一票否决；标 <code>confidence=low</code></td></tr>
+  </tbody>
+</table>
+
+<!-- =================== 10 =================== -->
+<h2 id="sec-10">10. 立即可执行的下一步</h2>
+
+<ol>
+  <li><strong>结构起点</strong>：以 <code>Asi_obp1_qmean_in_B-factor.pdb</code> 为 OBP1 受体；PDBFixer 补氢、QMEAN 复测。</li>
+  <li><strong>SAP1 / SAP2 建模</strong>（本周新增）：
+    <ul>
+      <li>从 NCBI / VectorBase 取 <em class="species">An. sinensis</em> SAP1 / SAP2 序列。</li>
+      <li>用 ColabFold（AlphaFold2）或 ESMFold 跑同源建模，再用 MODELLER + AgamSAP2 模板做精修。</li>
+      <li>QMEAN / MolProbity 质控；fpocket 找口袋。</li>
+      <li>用 DEET / picaridin / IR3535 / citronellal 做 4 个探针 docking，验证 pose 合理性。</li>
+    </ul>
+  </li>
+  <li><strong>格式模板</strong>：参考 <code>obp1_pocket2.sdf</code>，确定 ligand 准备 / 输出 schema。</li>
+  <li><strong>首批化合物清单（≥ 100）</strong>：DEET / picaridin / IR3535 / EBAAP；citronellal / linalool / geraniol / α-pinene / limonene / myrcene；carvacrol / thymol / eugenol / cumin alcohol；nepetalactone / methyl jasmonate；ethyl・butyl cinnamate / thymyl isovalerate；ZINC15 子集 + 商业可获取天然产物库。</li>
+  <li><strong>第一层小规模 benchmark</strong>：100–300 化合物（references 抽取 + <code>obp1_pocket2.sdf</code> + 已知驱避剂模板）先跑完整 pipeline（含三靶标共识打分），验证数据流、docking、模型、排序、ADMET 都通；用文献活性做 Spearman ρ 一致性检查。</li>
+  <li><strong>第二层扩展虚筛准备</strong>：
+    <ul>
+      <li>账号 / 下载：COCONUT、SuperNatural 3、ZINC22 in-stock 子集（按 MW/logP 切片下载，省带宽）。</li>
+      <li>瘦身过滤脚本：MW / logP / TPSA → 挥发性 → PAINS / reactive groups 去除 → Tanimoto 粗筛，目标产出 ~5×10⁴ 子集。</li>
+      <li>批量 docking 调度：Vina + GNU parallel / SLURM；预估 ~5×10⁴ × 3 靶标 ≈ 1.5×10⁵ 任务，单 CPU 核 ~10 s/任务，约 400 核·小时。</li>
+    </ul>
+  </li>
+  <li><strong>放大虚筛（阶段 2 起）</strong>：第一轮湿实验回填后，把第二层规模继续扩到 10⁵–10⁶（加 PubChem BioAssay、ZINC 全库），并启用 active learning 选样。</li>
+</ol>
+
+<div class="callout good">
+  <div class="label">推进顺序（风险最低）</div>
+  OBP1 + SAP1 + SAP2 三靶标驱避剂闭环 → 加 OBP4 / ORco → 加杀虫靶标 → 多任务平台稳态化。
+</div>
+
+<!-- =================== Appendix =================== -->
+<h2 id="appendix">附录：常用工具速查</h2>
+<table>
+  <thead><tr><th>用途</th><th>工具</th></tr></thead>
+  <tbody>
+    <tr><td>结构建模 / 准备</td><td>AlphaFold2 / ColabFold / ESMFold / MODELLER / PDBFixer / Schrödinger Protein Prep</td></tr>
+    <tr><td>口袋识别</td><td>fpocket / SiteMap / P2Rank</td></tr>
+    <tr><td>Docking</td><td>AutoDock Vina / Smina / GNINA / Glide</td></tr>
+    <tr><td>后处理</td><td>PLIP / ProLIF / PyMOL</td></tr>
+    <tr><td>MD</td><td>GROMACS / OpenMM / AMBER；MDAnalysis</td></tr>
+    <tr><td>ML</td><td>RDKit / Chemprop / DeepPurpose / Uni-Mol / scikit-learn / XGBoost</td></tr>
+    <tr><td>ADMET</td><td>admet_ai / ADMETlab 3.0 / ProTox / EPI Suite / OPERA</td></tr>
+    <tr><td>可视化与报表</td><td>DataMol / Mols2Grid / Pandas + Plotly</td></tr>
+  </tbody>
+</table>
+
+<footer>
+  <p>本文件由 <code>screening_model_plan.md</code> 演化而来。<br>
+     <strong>v2.1</strong>：HTML 渲染、目录侧边栏、AsiSAP1 / AsiSAP2 加入第一阶段靶标层、三靶标共识打分、KPI 与风险表纳入 SAP 相关项。<br>
+     <strong>v2.2</strong>：新增 3.2 化合物来源策略（两层 + 分阶段），章节顺延至 3.5；阶段 1 里程碑细化第一层 benchmark / 第二层瘦身 / 第二层 docking 三步；第 10 节加入扩展虚筛的下载、过滤、批量调度准备项。</p>
+</footer>
+
+</main>
+</div>
+</body>
+</html>
