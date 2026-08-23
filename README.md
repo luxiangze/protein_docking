@@ -8,53 +8,29 @@ GPU-accelerated virtual screening pipeline for *Anopheles sinensis* CSP/OBP bind
 
 ## Project Organization
 
+CCDS v2 layout plus docking extras. Full placement rules: `AGENTS.md` §6.
+
 ```
-├── LICENSE            <- Open-source license if one is chosen
-├── Makefile           <- Makefile with convenience commands like `make data` or `make train`
-├── README.md          <- The top-level README for developers using this project.
-├── data
-│   ├── external       <- Data from third party sources.
-│   ├── interim        <- Intermediate data that has been transformed.
-│   ├── processed      <- The final, canonical data sets for modeling.
-│   └── raw            <- The original, immutable data dump.
-│
-├── docs               <- A default mkdocs project; see www.mkdocs.org for details
-│
-├── models             <- Trained and serialized models, model predictions, or model summaries
-│
-├── notebooks          <- Jupyter notebooks. Naming convention is a number (for ordering),
-│                         the creator's initials, and a short `-` delimited description, e.g.
-│                         `1.0-jqp-initial-data-exploration`.
-│
-├── pyproject.toml     <- Project configuration file with package metadata for 
-│                         protein_docking and configuration for tools like black
-│
-├── references         <- Data dictionaries, manuals, and all other explanatory materials.
-│
-├── reports            <- Generated analysis as HTML, PDF, LaTeX, etc.
-│   └── figures        <- Generated graphics and figures to be used in reporting
-│
-├── requirements.txt   <- The requirements file for reproducing the analysis environment, e.g.
-│                         generated with `pip freeze > requirements.txt`
-│
-├── setup.cfg          <- Configuration file for flake8
-│
-└── protein_docking   <- Source code for use in this project.
-    │
-    ├── __init__.py             <- Makes protein_docking a Python module
-    │
-    ├── config.py               <- Store useful variables and configuration
-    │
-    ├── dataset.py              <- Scripts to download or generate data
-    │
-    ├── features.py             <- Code to create features for modeling
-    │
-    ├── modeling                
-    │   ├── __init__.py 
-    │   ├── predict.py          <- Code to run model inference with trained models          
-    │   └── train.py            <- Code to train models
-    │
-    └── plots.py                <- Code to create visualizations
+├── LICENSE / Makefile / README.md / pixi.toml / pixi.lock / pyproject.toml
+├── AGENTS.md          <- Agent policy, including directory constraints
+├── HANDOVER.md        <- Current runbook (receptors, 3×3 DB paths)
+├── config/            <- Versioned Vina/Gnina YAML and pocket grids (in Git)
+├── scripts/           <- Thin shell drivers (screen_*.sh)
+├── protein_docking/   <- Project Python package
+├── notebooks/         <- Exploration only; no canonical tables/figures
+├── docs/              <- Hand-written plans (mkdocs later if needed)
+├── reports/           <- Generated figures and summaries
+│   └── post_process/figures
+├── models/            <- Trained model artifacts
+├── references/        <- Bib, dictionaries; PDFs in references/pdfs/ (gitignored)
+├── data/              <- gitignored
+│   ├── raw/           <- Immutable original dumps
+│   ├── external/      <- Third-party libraries
+│   ├── interim/       <- Prepared SMI, PDBQT, per-run YAML copies
+│   └── processed/     <- Docking DBs, Top-N tables, Gnina rescored DBs
+├── sifs/              <- Apptainer images (gitignored). Do not use vinagpu.sif
+├── bin/gnina          <- Wrapper → sifs/gnina.sif
+└── easydock/          <- Vendored engine (gitignored)
 ```
 
 --------

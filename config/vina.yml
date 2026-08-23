@@ -1,0 +1,10 @@
+# Canonical CPU Vina knobs for EasyDock.
+# Do NOT use sifs/vinagpu.sif (OpenCL Err-9999). Copy into
+# data/interim/{receptor}_{library}_docking_{YYYYMMDD}/ at run time
+# and fill protein / protein_setup paths there.
+program: vina
+exhaustiveness: 8
+n_poses: 9
+seed: 0
+cpu: 1
+protonation: molgpka

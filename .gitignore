@@ -7,8 +7,19 @@
 # easydock
 easydock/
 
+# Bulk literature PDFs stay local; track bib/README/dictionaries in references/
+references/pdfs/*
+!references/pdfs/.gitkeep
+references/**/*.pdf
+
+# Tool caches
+.wrangler/
+
 # Mac OS-specific storage files
 .DS_Store
+
+# Temporary files
+tmp/
 
 # vim
 *.swp

@@ -1,0 +1,13 @@
+# Canonical EasyDock Gnina redock + CNN rescore knobs.
+# Fill protein / protein_setup per receptor at run time.
+# Write the filled copy to data/interim/gnina_rescore/.
+# Rescored databases go to data/processed/gnina_rescore_{YYYYMMDD}/redock/, never reports/.
+script_file: bin/gnina
+exhaustiveness: 16
+seed: 0
+scoring: default
+ncpu: 1
+addH: "no"
+cnn: dense_ensemble
+cnn_scoring: rescore
+n_poses: 9
