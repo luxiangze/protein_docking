@@ -1,0 +1,298 @@
+{
+  "generated_at": "2026-08-23T13:08:14+08:00",
+  "top_n": [
+    1000,
+    10000
+  ],
+  "default_n": 1000,
+  "combinations": {
+    "obp1_supernatural3": {
+      "n_scored": 80251,
+      "n_valid": 80250,
+      "n_abnormal_positive": 1,
+      "min": -13.1,
+      "max": -0.7,
+      "mean": -7.881381931464174,
+      "median": -7.9,
+      "std": 1.4075284623547064,
+      "q1": -8.9,
+      "q3": -6.9,
+      "n_le_neg10": 5095,
+      "n_le_neg8": 39913,
+      "n_le_neg7": 60071,
+      "category_counts": {
+        "良好 (-10 ~ -8)": 34818,
+        "偏弱 (> -7)": 20179,
+        "中等 (-8 ~ -7)": 20158,
+        "强结合 (≤ -10)": 5095
+      },
+      "mean_dock_time_s": 42.904666608515775,
+      "n_input_rows": 84416,
+      "n_unscored": 4165
+    },
+    "obp1_coconut": {
+      "n_scored": 505705,
+      "n_valid": 505701,
+      "n_abnormal_positive": 4,
+      "min": -13.5,
+      "max": -0.7,
+      "mean": -7.548856340011191,
+      "median": -7.6,
+      "std": 1.387333424301595,
+      "q1": -8.5,
+      "q3": -6.6,
+      "n_le_neg10": 20506,
+      "n_le_neg8": 197441,
+      "n_le_neg7": 334469,
+      "category_counts": {
+        "良好 (-10 ~ -8)": 176935,
+        "偏弱 (> -7)": 171232,
+        "中等 (-8 ~ -7)": 137028,
+        "强结合 (≤ -10)": 20506
+      },
+      "mean_dock_time_s": 47.71548036898983,
+      "n_input_rows": 515616,
+      "n_unscored": 9911
+    },
+    "obp1_zinc22": {
+      "n_scored": 302242,
+      "n_valid": 302242,
+      "n_abnormal_positive": 0,
+      "min": -8.7,
+      "max": -2.9,
+      "mean": -6.081210089927939,
+      "median": -6.1,
+      "std": 0.577696013708178,
+      "q1": -6.5,
+      "q3": -5.7,
+      "n_le_neg10": 0,
+      "n_le_neg8": 112,
+      "n_le_neg7": 18610,
+      "category_counts": {
+        "偏弱 (> -7)": 283632,
+        "中等 (-8 ~ -7)": 18498,
+        "良好 (-10 ~ -8)": 112
+      },
+      "mean_dock_time_s": 21.707473150654117,
+      "n_input_rows": 303077,
+      "n_unscored": 835
+    },
+    "sap1_supernatural3": {
+      "n_scored": 80196,
+      "n_valid": 79493,
+      "n_abnormal_positive": 703,
+      "min": -7.8,
+      "max": 0.0,
+      "mean": -4.797014831494597,
+      "median": -4.9,
+      "std": 0.7715242091063487,
+      "q1": -5.3,
+      "q3": -4.4,
+      "n_le_neg10": 0,
+      "n_le_neg8": 0,
+      "n_le_neg7": 34,
+      "category_counts": {
+        "偏弱 (> -7)": 79459,
+        "中等 (-8 ~ -7)": 34
+      },
+      "mean_dock_time_s": 46.21064641628011,
+      "n_input_rows": 84416,
+      "n_unscored": 4220
+    },
+    "sap1_coconut": {
+      "n_scored": 504782,
+      "n_valid": 499381,
+      "n_abnormal_positive": 5401,
+      "min": -7.9,
+      "max": 0.0,
+      "mean": -4.704482949891967,
+      "median": -4.8,
+      "std": 0.8115788111125103,
+      "q1": -5.2,
+      "q3": -4.3,
+      "n_le_neg10": 0,
+      "n_le_neg8": 0,
+      "n_le_neg7": 210,
+      "category_counts": {
+        "偏弱 (> -7)": 499171,
+        "中等 (-8 ~ -7)": 210
+      },
+      "mean_dock_time_s": 60.58400596693227,
+      "n_input_rows": 515616,
+      "n_unscored": 10834
+    },
+    "sap1_zinc22": {
+      "n_scored": 302231,
+      "n_valid": 302230,
+      "n_abnormal_positive": 1,
+      "min": -6.5,
+      "max": -0.4,
+      "mean": -4.303215101081958,
+      "median": -4.3,
+      "std": 0.3711791469153142,
+      "q1": -4.5,
+      "q3": -4.1,
+      "n_le_neg10": 0,
+      "n_le_neg8": 0,
+      "n_le_neg7": 0,
+      "category_counts": {
+        "偏弱 (> -7)": 302230
+      },
+      "mean_dock_time_s": 22.79631473938808,
+      "n_input_rows": 303077,
+      "n_unscored": 846
+    },
+    "sap2_supernatural3": {
+      "n_scored": 80229,
+      "n_valid": 80178,
+      "n_abnormal_positive": 51,
+      "min": -8.5,
+      "max": -0.1,
+      "mean": -5.388772481229265,
+      "median": -5.4,
+      "std": 0.7349291767681722,
+      "q1": -5.9,
+      "q3": -5.0,
+      "n_le_neg10": 0,
+      "n_le_neg8": 7,
+      "n_le_neg7": 890,
+      "category_counts": {
+        "偏弱 (> -7)": 79288,
+        "中等 (-8 ~ -7)": 883,
+        "良好 (-10 ~ -8)": 7
+      },
+      "mean_dock_time_s": 46.29273579379028,
+      "n_input_rows": 84416,
+      "n_unscored": 4187
+    },
+    "sap2_coconut": {
+      "n_scored": 505050,
+      "n_valid": 504723,
+      "n_abnormal_positive": 327,
+      "min": -8.8,
+      "max": 0.0,
+      "mean": -5.351110411057154,
+      "median": -5.4,
+      "std": 0.701413136147398,
+      "q1": -5.8,
+      "q3": -4.9,
+      "n_le_neg10": 0,
+      "n_le_neg8": 33,
+      "n_le_neg7": 4104,
+      "category_counts": {
+        "偏弱 (> -7)": 500619,
+        "中等 (-8 ~ -7)": 4071,
+        "良好 (-10 ~ -8)": 33
+      },
+      "mean_dock_time_s": 49.348373626373636,
+      "n_input_rows": 515616,
+      "n_unscored": 10566
+    },
+    "sap2_zinc22": {
+      "n_scored": 302232,
+      "n_valid": 302232,
+      "n_abnormal_positive": 0,
+      "min": -6.5,
+      "max": -1.9,
+      "mean": -4.2716363588236845,
+      "median": -4.3,
+      "std": 0.3962605978017632,
+      "q1": -4.5,
+      "q3": -4.0,
+      "n_le_neg10": 0,
+      "n_le_neg8": 0,
+      "n_le_neg7": 0,
+      "category_counts": {
+        "偏弱 (> -7)": 302232
+      },
+      "mean_dock_time_s": 21.94355164244686,
+      "n_input_rows": 303077,
+      "n_unscored": 845
+    }
+  },
+  "venn": {
+    "top1000": {
+      "supernatural3": {
+        "only_a": 945,
+        "only_b": 809,
+        "only_c": 801,
+        "ab": 20,
+        "ac": 28,
+        "bc": 164,
+        "abc": 7,
+        "n_a": 1000,
+        "n_b": 1000,
+        "n_c": 1000,
+        "union": 2774
+      },
+      "coconut": {
+        "only_a": 982,
+        "only_b": 919,
+        "only_c": 915,
+        "ab": 6,
+        "ac": 10,
+        "bc": 73,
+        "abc": 2,
+        "n_a": 1000,
+        "n_b": 1000,
+        "n_c": 1000,
+        "union": 2907
+      },
+      "zinc22": {
+        "only_a": 765,
+        "only_b": 665,
+        "only_c": 643,
+        "ab": 63,
+        "ac": 85,
+        "bc": 185,
+        "abc": 87,
+        "n_a": 1000,
+        "n_b": 1000,
+        "n_c": 1000,
+        "union": 2493
+      }
+    },
+    "top10000": {
+      "supernatural3": {
+        "only_a": 6500,
+        "only_b": 5021,
+        "only_c": 4473,
+        "ab": 984,
+        "ac": 1532,
+        "bc": 3011,
+        "abc": 984,
+        "n_a": 10000,
+        "n_b": 10000,
+        "n_c": 10000,
+        "union": 22505
+      },
+      "coconut": {
+        "only_a": 8995,
+        "only_b": 7878,
+        "only_c": 7752,
+        "ab": 370,
+        "ac": 496,
+        "bc": 1613,
+        "abc": 139,
+        "n_a": 10000,
+        "n_b": 10000,
+        "n_c": 10000,
+        "union": 27243
+      },
+      "zinc22": {
+        "only_a": 5745,
+        "only_b": 4538,
+        "only_c": 4808,
+        "ab": 1411,
+        "ac": 1141,
+        "bc": 2348,
+        "abc": 1703,
+        "n_a": 10000,
+        "n_b": 10000,
+        "n_c": 10000,
+        "union": 21694
+      }
+    }
+  },
+  "notes": "docking_score is Vina affinity (kcal/mol), lower is better. Positive scores are excluded from Top-N. Venn diagrams use molecule id (stereo_id ignored)."
+}

@@ -1,0 +1,102 @@
+{
+  "total_rows": 80251,
+  "valid_scores": 80250,
+  "failed_scores": 1,
+  "min": -13.1,
+  "max": -0.7,
+  "mean": -7.881381931464174,
+  "median": -7.9,
+  "std": 1.4075284623547064,
+  "q1": -8.9,
+  "q3": -6.9,
+  "category_counts": {
+    "良好 (-10.0 ~ -8.0)": 34818,
+    "偏弱 (> -7.0)": 20179,
+    "中等 (-8.0 ~ -7.0)": 20158,
+    "强结合 (≤ -10.0)": 5095
+  },
+  "top20": [
+    {
+      "id": "CNP0473612.0",
+      "docking_score": -13.1
+    },
+    {
+      "id": "CNP0035591.1",
+      "docking_score": -12.6
+    },
+    {
+      "id": "CNP0606477.0",
+      "docking_score": -12.6
+    },
+    {
+      "id": "CNP0048999.3",
+      "docking_score": -12.5
+    },
+    {
+      "id": "CNP0062944.1",
+      "docking_score": -12.5
+    },
+    {
+      "id": "CNP0511443.0",
+      "docking_score": -12.4
+    },
+    {
+      "id": "CNP0549320.1",
+      "docking_score": -12.3
+    },
+    {
+      "id": "CNP0504238.1",
+      "docking_score": -12.3
+    },
+    {
+      "id": "CNP0123065.1",
+      "docking_score": -12.3
+    },
+    {
+      "id": "CNP0253821.1",
+      "docking_score": -12.2
+    },
+    {
+      "id": "CNP0581779.1",
+      "docking_score": -12.2
+    },
+    {
+      "id": "CNP0296072.0",
+      "docking_score": -12.2
+    },
+    {
+      "id": "CNP0061125.1",
+      "docking_score": -12.1
+    },
+    {
+      "id": "CNP0048999.4",
+      "docking_score": -12.1
+    },
+    {
+      "id": "CNP0601130.0",
+      "docking_score": -12.1
+    },
+    {
+      "id": "CNP0522331.0",
+      "docking_score": -12.1
+    },
+    {
+      "id": "CNP0022650.1",
+      "docking_score": -12.1
+    },
+    {
+      "id": "CNP0539388.1",
+      "docking_score": -12.1
+    },
+    {
+      "id": "CNP0458340.0",
+      "docking_score": -12.1
+    },
+    {
+      "id": "CNP0032198.1",
+      "docking_score": -12.1
+    }
+  ],
+  "mean_dock_time_s": 42.90470903426791,
+  "median_dock_time_s": 40.4
+}
